@@ -1,0 +1,104 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: #07030a; }
+html, body { min-height: 100%; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  background: #07030a;
+  animation: fromBlack 1.8s ease both;   /* fades in from the black transition */
+}
+
+@keyframes fromBlack { from { opacity: 0; } to { opacity: 1; } }
+
+/* faint falling code in the background */
+#rain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .32;
+  pointer-events: none;
+}
+
+/* ---------- Page: title on top, cake + bouquet below ---------- */
+.page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 3vh, 28px);
+  padding: 28px 12px 10px;
+}
+
+#title { max-width: 92vw; }
+
+/* ---------- Scene ---------- */
+.scene {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(24px, 6vw, 70px);
+  padding: 40px 20px;
+}
+
+.art {
+  display: block;
+  height: auto;
+  animation: glow 3.2s ease-in-out infinite;
+}
+
+#cake    { width: min(88vw, 420px); }
+#bouquet { width: min(84vw, 380px); animation-delay: -1.2s; }
+
+/* pink glow around all of the glyphs, slowly breathing */
+@keyframes glow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 120, 175, .9)) drop-shadow(0 0 14px rgba(255, 90, 160, .55)); }
+  50%      { filter: drop-shadow(0 0 7px rgba(255, 170, 205, 1)) drop-shadow(0 0 26px rgba(255, 90, 160, .85)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .art { animation: none; }
+}
+
+
+/* ---------- Music button ---------- */
+.music-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 150;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: #ff5c9a;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, .9), 0 0 22px 6px rgba(255, 140, 185, .6);
+  transition: transform .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.music-btn:hover { transform: scale(1.08); }
+.music-btn:active { transform: scale(.94); }
+
+.music-btn.off { color: #c9a0b0; box-shadow: 0 0 8px 1px rgba(255, 255, 255, .6); }
+.music-btn.off::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  top: 50%;
+  height: 2px;
+  background: #c9a0b0;
+  transform: rotate(-45deg);
+}

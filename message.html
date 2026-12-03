@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Birthday Message</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="message.css">
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="vignette"></div>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <main class="stage">
+    <img class="title" src="images/message.png" alt="Birthday Message">
+
+    <button class="click-btn" id="clickBtn" type="button" aria-label="click me">
+      <img src="images/click.png" alt="click me">
+      <i class="spark" style="top:2%;left:4%;--s:1.6rem;--d:0s">✦</i>
+      <i class="spark" style="top:-4%;right:12%;--s:1.1rem;--d:.5s">✧</i>
+      <i class="spark" style="top:40%;left:-8%;--s:1.3rem;--d:.9s">✨</i>
+      <i class="spark" style="top:48%;right:-8%;--s:1.5rem;--d:1.3s">✦</i>
+      <i class="spark" style="bottom:4%;left:14%;--s:1.2rem;--d:1.7s">✧</i>
+      <i class="spark" style="bottom:-2%;right:18%;--s:1.5rem;--d:.3s">✨</i>
+    </button>
+  </main>
+
+
+  <!-- Envelope + letter (opens when click.png is clicked) -->
+  <div class="env-overlay" id="envOverlay" aria-hidden="true">
+    <div class="bubble-rise" id="bubbleRise"></div>
+
+    <div class="env" id="env">
+      <div class="env-back"></div>
+      <div class="env-flap"></div>
+      <div class="env-front"></div>
+      <div class="seal"></div>
+    </div>
+
+    <article class="sheet" id="sheet" tabindex="-1" aria-label="Birthday letter">
+      <div class="sheet-inner" id="sheetInner">
+
+        <figure class="photo" data-name="images/shi1.jpg"><img src="images/shi1.jpg" alt="Ishi" onerror="this.closest('figure').classList.add('missing')"></figure>
+        <figure class="photo" data-name="images/shi2.jpg"><img src="images/shi2.jpg" alt="Ishi" onerror="this.closest('figure').classList.add('missing')"></figure>
+        <figure class="photo" data-name="images/shi3.jpg"><img src="images/shi3.jpg" alt="Ishi" onerror="this.closest('figure').classList.add('missing')"></figure>
+        <figure class="photo" data-name="images/shi4.jpg"><img src="images/shi4.jpg" alt="Ishi" onerror="this.closest('figure').classList.add('missing')"></figure>
+        <figure class="photo" data-name="images/shi5.jpg"><img src="images/shi5.jpg" alt="Ishi" onerror="this.closest('figure').classList.add('missing')"></figure>
+        <figure class="photo" data-name="images/shi6.jpg"><img src="images/shi6.jpg" alt="Ishi" onerror="this.closest('figure').classList.add('missing')"></figure>
+
+        <!-- ✏️ YOUR MESSAGE: edit the text inside this section (one <p> per paragraph) -->
+        <section class="love-note" id="loveNote">
+          <p class="reveal greeting">Happiest Birthday, Ishi Maxim!!!</p>
+
+          <p class="reveal">Last photo talaga yan cause that’s my favorite picture of you. Little Ate Ishi who is very soft and innocent in this world. The OG nose-scrunched girly HAHAHAH.</p>
+
+          <p class="reveal">This photo makes me feel like we’re already BFFs, or maybe I just had this feeling that we could really be BFFs even at that time, even though we didn’t know each other yet.</p>
+
+          <p class="reveal">Thank you for showing me how the world can be soft and understandable. Thank you for reminding me that there’s still so much kindness and gentleness in the world. You have this way of making people feel heard and understood, and I hope you know how special that is. I hope you never lose that softness in you, even when the world gives you reasons to be otherwise. And I hope you receive the same warmth, patience, and understanding that you so effortlessly give to the people around you.</p>
+
+          <p class="reveal">I’m really grateful for you, sheng! Thank you for existing, and may you continue bringing more softness into everyone’s hearts.</p>
+
+          <p class="reveal">I will always wish you the best in life, and I hope you’ll find the love that understands you. May you have all the love that you deserve, the kind that makes you feel safe, appreciated, and never too much. You deserve a love that feels like home!</p>
+
+          <p class="reveal">I may not be there on your birthday, but I hope you’ll like this small gift of mine HAHAHAH. Wala, naisip ko lang kasi lagi mo ko sinesendan ng IT gifts ng mga male species sa mga jowa nila. Welp, I got you HAHAHAHAH. Sana nagustuhan mo!!</p>
+
+          <p class="reveal closing">Happy Birthday, Ishi Maxim.</p>
+
+          <p class="reveal signoff">Lovelots,<br>Umi :)</p>
+        </section>
+
+        <div class="surprise-wrap reveal">
+          <button class="surprise-btn" id="surpriseBtn" type="button">Surprise
+            <i class="spark" style="top:-14px;left:8%;--s:1.4rem;--d:0s">✦</i>
+            <i class="spark" style="top:-18px;right:14%;--s:1rem;--d:.5s">✧</i>
+            <i class="spark" style="bottom:-16px;left:20%;--s:1.1rem;--d:1s">✧</i>
+            <i class="spark" style="bottom:-14px;right:6%;--s:1.5rem;--d:1.5s">✦</i>
+            <i class="spark" style="top:30%;left:-22px;--s:1.2rem;--d:.8s">✨</i>
+            <i class="spark" style="top:35%;right:-22px;--s:1.2rem;--d:1.3s">✨</i>
+          </button>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <div class="enter"></div>
+  <!-- Background music: starts as the page fades in from the main page -->
+  <audio id="bgm" src="song2.mp3" loop preload="auto"></audio>
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music" title="Music on/off">♪</button>
+
+  <script src="message.js"></script>
+</body>
+</html>

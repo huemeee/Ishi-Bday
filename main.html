@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Let's look back</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body class="locked">
+
+  <!-- Intro: black screen, typed text, then fades to baby pink -->
+  <div id="intro">
+    <p id="typed" aria-label="let's look back"></p>
+  </div>
+
+  <!-- Memory lane -->
+  <main id="lane">
+    <p class="hint" id="hint">scroll down</p>
+    <div id="gallery"></div>
+    <div class="end-space"></div>
+  </main>
+
+  <!-- Background music: starts with "let's look back" -->
+  <audio id="bgm" src="song1.mp3" loop preload="auto"></audio>
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music" title="Music on/off">♪</button>
+
+  <script src="main.js"></script>
+</body>
+</html>
